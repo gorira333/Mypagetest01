@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>マイページ編集画面</title>
+  <link rel="stylesheet" href="MyPageEdit.css">
+  <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+  <main class="mypage-edit">
+    <header class="top-bar">
+      <h1 class="page-title">マイページ編集</h1>
+    </header>
+
+    <!-- プロフィール上部ブロック -->
+    <section class="section-card profile-top">
+      <div class="profile-left">
+        <div class="avatar-wrapper">
+          <div class="avatar-circle">
+            <span class="avatar-label">アイコン画像</span>
+          </div>
+          <button class="avatar-edit-btn" type="button">変更</button>
+        </div>
+
+        <div class="profile-name-block">
+          <div class="profile-id-row">
+            <span class="profile-id-label">ユーザID</span>
+            <button class="copy-id-btn" type="button">IDコピー</button>
+          </div>
+          <input class="profile-name-input" type="text" placeholder="ユーザ名を入力" />
+
+          <div class="sns-list">
+            <span class="sns-label">SNS</span>
+            <button class="sns-btn twitter" type="button" aria-label="Twitter を設定">
+              T
+            </button>
+            <button class="sns-btn insta" type="button" aria-label="Instagram を設定">
+              I
+            </button>
+            <button class="sns-btn add" type="button" aria-label="SNS を追加">
+              +
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-right">
+        <div class="taste-card">
+          <p class="taste-title">味の設定</p>
+          <div class="slider-row">
+            <span class="slider-label">味の濃さ</span>
+            <input type="range" min="0" max="5" value="3" />
+          </div>
+          <div class="slider-row">
+            <span class="slider-label">ヘルシー度</span>
+            <input type="range" min="0" max="5" value="3" />
+          </div>
+          <div class="slider-row">
+            <span class="slider-label">甘さ</span>
+            <input type="range" min="0" max="5" value="2" />
+          </div>
+          <div class="slider-row">
+            <span class="slider-label">辛さ</span>
+            <input type="range" min="0" max="5" value="4" />
+          </div>
+          <div class="slider-row">
+            <span class="slider-label">ボリューム</span>
+            <input type="range" min="0" max="5" value="3" />
+          </div>
+        </div>
+
+        <div class="rank-card">
+          <div class="rank-row">
+            <span class="rank-label">ランク</span>
+            <span class="rank-value">0</span>
+          </div>
+          <div class="rank-row">
+            <span class="rank-label">ポイント</span>
+            <span class="rank-value">0 pt</span>
+          </div>
+          <button class="save-btn" type="button">保存</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 各項目カード -->
+    <section class="section-card-list">
+
+      <!-- アレルギー -->
+      <article class="field-card is-visible" data-field="allergy">
+        <header class="field-header">
+          <div class="field-title">
+            <span class="field-icon">💊</span>
+            <span class="field-label">アレルギー</span>
+          </div>
+          <button class="field-toggle" type="button" aria-pressed="true">
+            <span class="toggle-icon">👁</span>
+            <span class="toggle-text">表示中</span>
+          </button>
+        </header>
+
+        <div class="field-body">
+          <textarea
+            class="field-input"
+            maxlength="100"
+            placeholder="例：えび、かに…"
+          ></textarea>
+          <div class="field-footer">
+            <span class="field-count">0 / 100</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 性別 -->
+      <article class="field-card is-visible" data-field="gender">
+        <header class="field-header">
+          <div class="field-title">
+            <span class="field-icon">🖤</span>
+            <span class="field-label">性別</span>
+          </div>
+          <button class="field-toggle" type="button" aria-pressed="true">
+            <span class="toggle-icon">👁</span>
+            <span class="toggle-text">表示中</span>
+          </button>
+        </header>
+
+        <div class="field-body">
+          <select class="field-select">
+            <option value="">未設定</option>
+            <option value="female">女性</option>
+            <option value="male">男性</option>
+            <option value="other">その他</option>
+          </select>
+        </div>
+      </article>
+
+      <!-- 年齢 -->
+      <article class="field-card is-visible" data-field="age">
+        <header class="field-header">
+          <div class="field-title">
+            <span class="field-icon">🥞</span>
+            <span class="field-label">年齢</span>
+          </div>
+          <button class="field-toggle" type="button" aria-pressed="true">
+            <span class="toggle-icon">👁</span>
+            <span class="toggle-text">表示中</span>
+          </button>
+        </header>
+
+        <div class="field-body">
+          <input
+            type="number"
+            class="field-input"
+            placeholder="例：20"
+            min="0"
+            max="120"
+          >
+        </div>
+      </article>
+
+      <!-- 好きな食べ物 -->
+      <article class="field-card is-visible" data-field="favorite-food">
+        <header class="field-header">
+          <div class="field-title">
+            <span class="field-icon">💘</span>
+            <span class="field-label">好きな食べ物</span>
+          </div>
+          <button class="field-toggle" type="button" aria-pressed="true">
+            <span class="toggle-icon">👁</span>
+            <span class="toggle-text">表示中</span>
+          </button>
+        </header>
+
+        <div class="field-body">
+          <textarea
+            class="field-input"
+            maxlength="100"
+            placeholder="例：たこ焼き、肉…"
+          ></textarea>
+          <div class="field-footer">
+            <span class="field-count">0 / 100</span>
+          </div>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <script src="MyPageEdit.js"></script>
+</body>
+</html>
